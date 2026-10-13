@@ -37,7 +37,7 @@ pdf: https://researchmap.jp/multidatabases/multidatabase_contents/download/76348
 #### 2. プロジェクトの作成
 1. 「New Project」をクリック
 2. 「New Project from Git Repository」を選択
-3. このリポジトリのURL `https://github.com/hayatokatagiri/R_basic_excercises.git` を入力
+3. このリポジトリのURL `https://github.com/hayatokatagiri/R_basic_exercises.git` を入力
 4. 「OK」をクリック
 
 #### 3. 演習の実行
@@ -50,17 +50,17 @@ pdf: https://researchmap.jp/multidatabases/multidatabase_contents/download/76348
 
 ```bash
 # リポジトリのクローン
-git clone https://github.com/hayatokatagiri/R_basic_excercises.git
+git clone https://github.com/hayatokatagiri/R_basic_exercises.git
 
 # ディレクトリに移動
-cd [R_basic_excercises]
+cd [R_basic_exercises]
 
 # RStudioでr_exercise_1.Rを開いて実行
 ```
 もしくはこのページの「<>Code」の「Download ZIP」からダウンロード
 
 ### Positronでの実行
-File > New Folder from Git...　でこのリポジトリのURL `https://github.com/hayatokatagiri/R_basic_excercises.git` を入力してOK
+File > New Folder from Git...　でこのリポジトリのURL `https://github.com/hayatokatagiri/R_basic_exercises.git` を入力してOK
 
 ## ファイル構成
 
