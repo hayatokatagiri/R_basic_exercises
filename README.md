@@ -7,9 +7,6 @@
 
 もちろん、デスクトップ版のRStudioやPositronでも実行可能です。
 
-## 資料
-pdf: https://researchmap.jp/multidatabases/multidatabase_contents/download/763488/a59c9fd7c1137834f5039948d875d0c8/40975?col_no=2&frame_id=1399909
-
 ## 演習構成
 
 ### 1: R基礎と記述統計 (`r_exercise_1.R`)
