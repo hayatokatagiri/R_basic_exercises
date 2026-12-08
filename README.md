@@ -10,9 +10,19 @@
 
 ## 演習構成
 
-### 1: R基礎と記述統計 (`r_exercise_1.R`)
+### 0: Rをはじめる前に (`r_exercise_0.R`)
+使用データ：なし
+- 画面の見方（スクリプト、コンソール、環境、プロット）
+- コードの実行方法（Ctrl+Enter / Cmd+Enter、Runボタン）
+- コメントアウト（`#`）
+- 計算と変数への代入
+- 型（数値・文字・論理値、`class()` による確認、型が重要な理由と変換）
+- ベクトル（`c()`、要素の取り出し）
+- 関数の使い方とヘルプ（`?関数名`）
+- よくあるエラーの例
+
+### 1: データの読み込みと記述統計 (`r_exercise_1.R`)
 使用データ：`student_data.csv`（学生の成績データ）
-- 基本操作（四則演算、変数への代入）
 - CSVファイルの読み込みとデータの確認
 - 記述統計（平均、分散、標準偏差、中央値）とクロス集計
 - データ可視化（ヒストグラム、箱ひげ図、散布図、棒グラフ）
@@ -28,7 +38,7 @@
 - 回帰モデルの評価（決定係数、p値）と単回帰・重回帰の比較
 - ロジスティック回帰分析（既婚状況を従属変数とする）とオッズ比
 
-演習1を終えてから演習2に進むことを想定しています。
+演習0 → 演習1 → 演習2 の順に進むことを想定しています。Rを使ったことがある人は演習0を飛ばしてもかまいません。
 
 ## 使用方法
 
@@ -45,7 +55,7 @@
 4. 「OK」をクリック
 
 #### 3. 演習の実行
-1. ファイルパネルから `r_exercise_1.R`（または `r_exercise_2.R`）を開く
+1. ファイルパネルから `r_exercise_0.R`（または `r_exercise_1.R`、`r_exercise_2.R`）を開く
 2. コード全体を選択（Ctrl+A / Cmd+A）
 3. 「Run」ボタンをクリック、または Ctrl+Enter / Cmd+Enter で実行
 4. 結果をConsoleパネルとPlotsパネルで確認
@@ -59,7 +69,7 @@ git clone https://github.com/hayatokatagiri/R_basic_exercises.git
 # ディレクトリに移動
 cd [R_basic_exercises]
 
-# RStudioでr_exercise_1.Rを開いて実行
+# RStudioでr_exercise_0.Rを開いて実行
 ```
 もしくはこのページの「<>Code」の「Download ZIP」からダウンロード
 
@@ -72,10 +82,11 @@ File > New Folder from Git...　でこのリポジトリのURL `https://github.c
 .
 ├── README.md
 ├── LICENSE
+├── r_exercise_0.R
 ├── r_exercise_1.R
 ├── r_exercise_2.R
-├── gen_data.R  # data/に演習用の架空データを作成するスクリプト（実行する必要なし）
 └── data/
+    ├── gen_data.R          # 演習用の架空データを作成するスクリプト（実行する必要なし）
     ├── student_data.csv    # 学生データ（演習1で使用）
     └── lifestyle_data.csv  # ライフスタイルデータ（演習2で使用）
 ```
@@ -115,5 +126,5 @@ File > New Folder from Git...　でこのリポジトリのURL `https://github.c
 
 ---
 
-**更新日**: 2026年12月8日  
+**最終更新日**: 2026年12月8日  
 **作成者**: Hayato KATAGIRI
