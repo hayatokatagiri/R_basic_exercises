@@ -6,7 +6,7 @@
 - 大学生向けの授業資料として作成
     - 使用実績　2025年、2026年　大阪公立大学、関西大学
 
-もちろん、デスクトップ版のRStudioやPositronでも実行可能です。
+デスクトップ版のRStudioやPositronでも実行可能です。
 
 ## 演習構成
 
@@ -71,6 +71,7 @@ File > New Folder from Git...　でこのリポジトリのURL `https://github.c
 ```
 .
 ├── README.md
+├── LICENSE
 ├── r_exercise_1.R
 ├── r_exercise_2.R
 ├── gen_data.R  # data/に演習用の架空データを作成するスクリプト（実行する必要なし）
@@ -104,15 +105,9 @@ File > New Folder from Git...　でこのリポジトリのURL `https://github.c
 2. `rm(list=ls())` でワークスペースをクリア
 3. 最初から再実行
 
-## 参考資料
-
-### R言語の基礎
-- [R公式サイト](https://www.r-project.org/)
-- [RStudio公式ドキュメント](https://docs.rstudio.com/)
-
 ## ライセンス
 
-このプロジェクトは教育目的で作成されています。自由に使用、修正、配布していただけます。
+このプロジェクトは [MITライセンス](LICENSE) のもとで公開しています。著作権表示とライセンス文を残せば、授業・研究・商用を問わず自由に使用、修正、配布していただけます（無保証）。
 
 ## 質問・サポート
 
