@@ -2,32 +2,7 @@
 # このスクリプトは、Rの演習用に架空のデータを生成します。
 
 ###########################################################
-#### r_exerecise_1.Rに使用するstudent_data.csvデータ  ####
-# 乱数シードを設定（結果を再現可能にするため）
-set.seed(123)
-
-# 学生データを作成
-n_students <- 100
-
-student_data <- data.frame(
-  student_id = 1:n_students,
-  age = sample(18:25, n_students, replace = TRUE),
-  gender = sample(c("男性", "女性"), n_students, replace = TRUE),
-  major = sample(c("経済学部", "工学部", "文学部", "理学部"), n_students, replace = TRUE),
-  math_score = round(rnorm(n_students, mean = 70, sd = 15), 1),
-  english_score = round(rnorm(n_students, mean = 65, sd = 12), 1),
-  study_hours = round(runif(n_students, min = 0, max = 8), 1)
-)
-
-# データの確認
-head(student_data)
-str(student_data)
-
-# CSVファイルとして保存
-write.csv(student_data, "data/student_data.csv", row.names = FALSE, fileEncoding = "UTF-8")
-
-###########################################################
-#### r_exercise_2.Rに使用するlifestyle_data.csvデータを作成####
+#### r_exercise_1.R・r_exercise_2.Rに使用するlifestyle_data.csvデータを作成 ####
 # 変数間に現実的な関係を持たせて生成する
 #   年収       ← 年齢・性別・学歴
 #   既婚       ← 年齢・年収

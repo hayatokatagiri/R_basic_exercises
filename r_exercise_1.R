@@ -10,89 +10,99 @@
 
 # ---- 1. データの読み込み ----
 
-data <- read.csv("./data/student_data.csv", fileEncoding = "UTF-8")
+data <- read.csv("./data/lifestyle_data.csv", fileEncoding = "UTF-8")
 
 head(data) # 最初の6行
 dim(data) # 行数と列数
 names(data) # 変数名
 summary(data) # 基本統計量
 
-# ---- 2. 基本統計量 ----
+# 変数の説明
+#   id                : 回答者ID
+#   age               : 年齢
+#   gender            : 性別（女性・男性）
+#   education         : 学歴（大卒・非大卒）
+#   income            : 年収（万円）
+#   married           : 既婚状況（0=未婚・離死別, 1=既婚）
+#   life_satisfaction : 生活満足度（1〜5、高いほど満足）
+#   mental_health     : 精神的健康（1〜5、高いほど良好）
 
-mean(data$math_score) # 平均
-var(data$math_score) # 分散
-sd(data$math_score) # 標準偏差
-median(data$math_score) # 中央値
+# ---- 2. 基本統計量（年収） ----
 
-summary(data$math_score) #まとめて確認
+mean(data$income) # 平均
+var(data$income) # 分散
+sd(data$income) # 標準偏差
+median(data$income) # 中央値
+
+summary(data$income) #まとめて確認
 
 # クロス集計
-table(data$major, data$gender) # 専攻 × 性別
-round(prop.table(table(data$major, data$gender), margin = 1) * 100, 1) # 行ごとの割合（%）
+table(data$education, data$gender) # 学歴 × 性別
+round(prop.table(table(data$education, data$gender), margin = 1) * 100, 1) # 行ごとの割合（%）
 
 # ---- 3. グラフの作成 ----
 
 # ヒストグラム
 hist(
-        data$math_score,
-        main = "数学スコアの分布",
-        xlab = "数学スコア",
+        data$income,
+        main = "年収の分布",
+        xlab = "年収（万円）",
         ylab = "頻度",
         col = "lightblue",
         breaks = 15
 )
 
-hist(data$english_score, main = "英語スコアの分布", xlab = "英語スコア")
+hist(data$age, main = "年齢の分布", xlab = "年齢")
 
 # 箱ひげ図
 boxplot(
-        data$math_score,
-        data$english_score,
-        names = c("数学", "英語"),
-        main = "数学と英語スコアの箱ひげ図",
-        ylab = "スコア"
+        data$life_satisfaction,
+        data$mental_health,
+        names = c("生活満足度", "精神的健康"),
+        main = "生活満足度と精神的健康の箱ひげ図",
+        ylab = "得点（1〜5）"
 )
 
 boxplot(
-        math_score ~ major,
+        income ~ education,
         data = data,
-        main = "学部別数学スコアの箱ひげ図",
-        xlab = "学部",
-        ylab = "数学スコア"
+        main = "学歴別年収の箱ひげ図",
+        xlab = "学歴",
+        ylab = "年収（万円）"
 )
 
 # 散布図（回帰直線つき）
 plot(
-        data$math_score,
-        data$english_score,
-        main = "数学と英語のスコアの関係",
-        xlab = "数学スコア",
-        ylab = "英語スコア",
+        data$age,
+        data$income,
+        main = "年齢と年収の関係",
+        xlab = "年齢",
+        ylab = "年収（万円）",
         pch = 16
 )
-abline(lm(english_score ~ math_score, data = data), col = "red", lwd = 2)
+abline(lm(income ~ age, data = data), col = "red", lwd = 2)
 
 # ---- 4. グループ別の平均と棒グラフ ----
 
-major_mean <- aggregate(
-        cbind(math_score, english_score) ~ major,
+education_mean <- aggregate(
+        cbind(income, life_satisfaction) ~ education,
         data = data,
         FUN = mean
 )
-major_mean
+education_mean
 
 barplot(
-        major_mean$math_score,
-        names.arg = major_mean$major,
-        main = "学部別数学平均スコア",
-        ylab = "平均スコア"
+        education_mean$income,
+        names.arg = education_mean$education,
+        main = "学歴別平均年収",
+        ylab = "平均年収（万円）"
 )
 
 # ---- 5. 相関係数 ----
 
-cor(data$math_score, data$english_score) # 数学と英語
-cor(data$study_hours, data$math_score) # 勉強時間と数学
+cor(data$age, data$income) # 年齢と年収
+cor(data$income, data$life_satisfaction) # 年収と生活満足度
 
 # 相関行列
-numeric_data <- data[, c("math_score", "english_score", "study_hours", "age")]
+numeric_data <- data[, c("age", "income", "life_satisfaction", "mental_health")]
 round(cor(numeric_data), 3)

@@ -24,27 +24,10 @@ data$education <- as.factor(data$education)
 
 colSums(is.na(data)) # 欠損値の確認
 
-# ---- 2. 記述統計と可視化 ----
+# ---- 2. 変数間の関係の確認 ----
+# 記述統計・相関は演習1で確認済み。回帰分析の前に散布図行列で全体を見ておく
 
-hist(data$income, main = "年収の分布", xlab = "年収（万円）", ylab = "度数")
-
-boxplot(
-     income ~ gender,
-     data = data,
-     main = "性別による年収の比較",
-     xlab = "性別",
-     ylab = "年収（万円）"
-)
-
-# 相関行列と散布図
-correlation_vars <- c(
-     "age",
-     "income",
-     "life_satisfaction",
-     "mental_health",
-     "married"
-)
-round(cor(data[correlation_vars]), 3)
+correlation_vars <- c("age", "income", "life_satisfaction", "mental_health", "married")
 pairs(data[correlation_vars], main = "散布図行列")
 
 # ---- 3. 単回帰分析 ----
