@@ -28,26 +28,53 @@ write.csv(student_data, "data/student_data.csv", row.names = FALSE, fileEncoding
 
 ###########################################################
 #### r_exercise_2.Rに使用するlifestyle_data.csvデータを作成####
+# 変数間に現実的な関係を持たせて生成する
+#   年収       ← 年齢・性別・学歴
+#   既婚       ← 年齢・年収
+#   精神的健康 ← 年収（弱い関係）
+#   生活満足度 ← 年収・既婚・精神的健康
 # ランダムシードを設定
-set.seed(12345)
+set.seed(4)
 
 # サンプルサイズ
 n <- 100
 
+# 基本属性
+age <- sample(22:45, n, replace = TRUE)
+gender <- sample(c("女性", "男性"), n, replace = TRUE)
+education <- sample(c("大卒", "非大卒"), n, replace = TRUE, prob = c(0.6, 0.4))
+male <- as.numeric(gender == "男性")
+univ <- as.numeric(education == "大卒")
+
+# 年収（万円）：年齢とともに上昇し、男性・大卒で高い
+income <- round(250 + 10 * (age - 22) + 70 * male + 80 * univ + rnorm(n, 0, 100))
+income <- pmax(income, 150) # 下限を150万円とする
+
+# 既婚（0/1）：年齢・年収が高いほど既婚の確率が上がる
+married <- rbinom(n, 1, plogis(-1.5 + 0.12 * (age - 22) + 0.004 * (income - 450)))
+
+# 1〜5の整数に丸める関数
+to_scale <- function(x) pmin(pmax(round(x), 1), 5)
+
+# 精神的健康（1-5）：年収と弱く関係
+mental_health <- to_scale(3 + 0.002 * (income - 450) + rnorm(n, 0, 0.9))
+
+# 生活満足度（1-5）：年収・既婚・精神的健康が高いほど高い
+life_satisfaction <- to_scale(
+  3 + 0.003 * (income - 450) + 0.4 * married + 0.3 * (mental_health - 3) + rnorm(n, 0, 0.85)
+)
+
 # データフレームを作成
 lifestyle_data <- data.frame(
   id = 1:n,
-  age = sample(22:45, n, replace = TRUE),
-  gender = sample(c("女性", "男性"), n, replace = TRUE, prob = c(0.5, 0.5)),
-  education = sample(c("大卒", "非大卒"), n, replace = TRUE, prob = c(0.65, 0.35)),
-  income = round(rnorm(n, mean = 550, sd = 120)),
-  married = sample(c(0, 1), n, replace = TRUE, prob = c(0.45, 0.55)),
-  life_satisfaction = sample(1:5, n, replace = TRUE, prob = c(0.05, 0.25, 0.35, 0.30, 0.05)),
-  mental_health = sample(1:5, n, replace = TRUE, prob = c(0.02, 0.28, 0.35, 0.33, 0.02))
+  age,
+  gender,
+  education,
+  income,
+  married,
+  life_satisfaction,
+  mental_health
 )
-
-# 収入の調整（負の値を修正）
-lifestyle_data$income[lifestyle_data$income < 200] <- sample(200:400, sum(lifestyle_data$income < 200), replace = TRUE)
 
 write.csv(lifestyle_data, "data/lifestyle_data.csv", row.names = FALSE, fileEncoding = "UTF-8")
 ###########################################################
