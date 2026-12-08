@@ -1,36 +1,14 @@
 # =====================================
-# R基礎演習 - 第1回: Rの基本と記述統計
-# 内容：Rの基本操作、データの読み込み、基本統計量、グラフ作成、相関
+# R基礎演習 - 第1回: データの読み込みと記述統計
+# 内容：データの読み込み、基本統計量、グラフ作成、相関
+# Rの基本操作（実行方法、代入、型、関数など）は演習0（r_exercise_0.R）を参照
 # =====================================
 
 # 図の日本語表示用（必要に応じてコメントを外す）
 #par(family = "Meiryo") #Windows
 #par(family= "HiraKakuProN-W3") #Mac
 
-# ---- 1. 基本操作 ----
-
-print("Hello World!")
-
-# コメントアウト（#で始まる行は実行されません）
-
-# 基本的な計算
-10 + 5 # 足し算
-10 - 5 # 引き算
-10 * 5 # 掛け算
-10 / 5 # 割り算
-10^2 # べき乗
-10 %% 3 # 余り
-
-# 変数への代入
-x <- 10
-y <- 5
-name <- "統計学"
-
-x
-name
-x + y # 変数同士の計算
-
-# ---- 2. データの読み込み ----
+# ---- 1. データの読み込み ----
 
 data <- read.csv("./data/student_data.csv", fileEncoding = "UTF-8")
 
@@ -39,7 +17,7 @@ dim(data) # 行数と列数
 names(data) # 変数名
 summary(data) # 基本統計量
 
-# ---- 3. 基本統計量 ----
+# ---- 2. 基本統計量 ----
 
 mean(data$math_score) # 平均
 var(data$math_score) # 分散
@@ -52,7 +30,7 @@ summary(data$math_score) #まとめて確認
 table(data$major, data$gender) # 専攻 × 性別
 round(prop.table(table(data$major, data$gender), margin = 1) * 100, 1) # 行ごとの割合（%）
 
-# ---- 4. グラフの作成 ----
+# ---- 3. グラフの作成 ----
 
 # ヒストグラム
 hist(
@@ -94,7 +72,7 @@ plot(
 )
 abline(lm(english_score ~ math_score, data = data), col = "red", lwd = 2)
 
-# ---- 5. グループ別の平均と棒グラフ ----
+# ---- 4. グループ別の平均と棒グラフ ----
 
 major_mean <- aggregate(
         cbind(math_score, english_score) ~ major,
@@ -110,7 +88,7 @@ barplot(
         ylab = "平均スコア"
 )
 
-# ---- 6. 相関係数 ----
+# ---- 5. 相関係数 ----
 
 cor(data$math_score, data$english_score) # 数学と英語
 cor(data$study_hours, data$math_score) # 勉強時間と数学
