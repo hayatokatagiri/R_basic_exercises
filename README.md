@@ -130,4 +130,4 @@ File > New Folder from Git...　でこのリポジトリのURL `https://github.c
 ---
 
 **最終更新日**: 2026年12月8日  
-**作成者**: Hayato KATAGIRI（Assisted by Claude Code）
+**作成者**: KATAGIRI Hayato（Assisted by Claude Code）
