@@ -7,7 +7,6 @@
     - 使用実績　2025年、2026年　大阪公立大学、関西大学
 
 
-
 ## 演習構成
 
 ### 1: R基礎と記述統計 (`r_exercise_1.R`)
@@ -116,4 +115,4 @@ File > New Folder from Git...　でこのリポジトリのURL `https://github.c
 ---
 
 **最終更新日**: 2026年12月8日  
-**作成者**: Hayato KATAGIRI
+**作成者**: Hayato KATAGIRI（Assisted by Claude Code）
